@@ -1006,34 +1006,47 @@
     /* ==========================================================================
        10. CONTATO & RODAPÉ
        ========================================================================== */
-    .contact-card {
-      background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 26px;
-      padding: 2.75rem 1.75rem;
-      text-align: center;
-      box-shadow: var(--shadow-glow);
+    .contact {
+      padding: 2.75rem 0 1.5rem;
     }
 
-    .contact-card h2 {
-      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin: 0.5rem 0 0.75rem;
+    .contact-inner {
+      display: grid;
+      gap: 1.25rem;
     }
 
-    .contact-card p {
-      font-size: 0.98rem;
+    .contact h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact p {
+      font-size: 0.94rem;
       color: var(--text-secondary);
-      max-width: 580px;
-      margin: 0 auto 1.85rem;
     }
 
-    .contact-actions {
+    .contact-links {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
+      gap: 0.35rem 1.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      padding: 0.4rem 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent-gold);
     }
 
     .site-footer {
@@ -1320,6 +1333,11 @@
 
       .hero {
         padding: 4.75rem 0 5.5rem;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr auto;
+        align-items: center;
       }
 
       .hero-grid {
@@ -1864,30 +1882,19 @@
     <!-- ======================================================================
          SEÇÃO 7 — CONTATO & RODAPÉ
          ====================================================================== -->
-    <section id="contato" class="section section-divider">
-      <div class="container">
-        <div class="contact-card reveal">
-          <span class="section-eyebrow">Contato &amp; Links</span>
-          <h2>Vamos trocar uma ideia?</h2>
-          <p>
-            Aberto para convites de workshops, cursos, palestras, projetos de pesquisa e parcerias em tecnologia. Para solicitações institucionais, validação de acesso ou ementas dos cursos e ferramentas de acesso restrito, entre em contato diretamente.
-          </p>
-
-          <div class="contact-actions">
-            <a href="http://lattes.cnpq.br/2188563656904692" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Currículo Lattes ↗
-            </a>
-            <a href="https://github.com/paulosrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              GitHub (@paulosrl) ↗
-            </a>
-            <a href="https://orcid.org/0000-0003-1503-2307" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              ORCID ↗
-            </a>
-            <a href="https://medium.com/@paulosrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Artigos no Medium ↗
-            </a>
-          </div>
+    <section id="contato" class="contact section-divider">
+      <div class="container contact-inner reveal">
+        <div>
+          <h2>Contato</h2>
+          <p>Cursos, palestras, pesquisa e assuntos institucionais, pelo LinkedIn.</p>
         </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/paulosrl/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="http://lattes.cnpq.br/2188563656904692" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li>
+          <li><a href="https://orcid.org/0000-0003-1503-2307" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+          <li><a href="https://github.com/paulosrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://medium.com/@paulosrl" target="_blank" rel="noopener noreferrer">Medium</a></li>
+        </ul>
       </div>
     </section>
   </main>
