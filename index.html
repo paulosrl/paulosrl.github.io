@@ -1,1 +1,2558 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prof. Paulo Lima — Computação, IA, Dados e Ensino na Prática</title>
+  <meta name="description" content="Olá, sou o Professor Paulo Lima (Belém, PA). Apaixonado por computação, trabalho e exploro áreas como programação, internet das coisas, análise de dados, redes complexas, inteligência artificial, interação humano-computador e usabilidade." />
 
+  <!-- Google Fonts: Inter (Títulos e UI) e Arimo (Corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & TEMAS (MODO ESCURO PADRÃO + MODO CLARO)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #0A1628;
+      --bg-surface: #0F2140;
+      --bg-surface-2: #142A4F;
+      --bg-header: rgba(10, 22, 40, 0.84);
+      --bg-subtle: rgba(248, 250, 252, 0.04);
+      --bg-pill: rgba(248, 250, 252, 0.06);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(212, 163, 89, 0.5);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-tertiary: #64748B;
+
+      --accent-forest: #1B4D3E;
+      --accent-emerald: #10B981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-gold: #D4A359;
+      --accent-amber: #F59E0B;
+      --accent-gold-soft: rgba(212, 163, 89, 0.16);
+      --accent-blue: #2563EB;
+      --accent-blue-soft: rgba(37, 99, 235, 0.18);
+      --accent-purple: #A78BFA;
+      --accent-purple-soft: rgba(167, 139, 250, 0.16);
+
+      --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 0 1px rgba(212, 163, 89, 0.16), 0 24px 48px -18px rgba(0, 0, 0, 0.72);
+      --modal-backdrop: rgba(5, 11, 22, 0.82);
+      --logo-cutout: #0A1628;
+      --grid-line: rgba(148, 163, 184, 0.045);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F1F5F9;
+      --bg-header: rgba(248, 250, 252, 0.88);
+      --bg-subtle: #F1F5F9;
+      --bg-pill: #EEF2F6;
+
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-hover: rgba(27, 77, 62, 0.42);
+      --border-strong: rgba(15, 23, 42, 0.18);
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-tertiary: #64748B;
+
+      --accent-forest: #1B4D3E;
+      --accent-emerald: #1B4D3E;
+      --accent-emerald-soft: rgba(27, 77, 62, 0.1);
+      --accent-gold: #B45309;
+      --accent-amber: #B45309;
+      --accent-gold-soft: rgba(180, 83, 9, 0.12);
+      --accent-blue: #1D4ED8;
+      --accent-blue-soft: rgba(29, 78, 216, 0.1);
+      --accent-purple: #6D28D9;
+      --accent-purple-soft: rgba(109, 40, 217, 0.1);
+
+      --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 18px 38px -16px rgba(15, 23, 42, 0.12);
+      --modal-backdrop: rgba(15, 23, 42, 0.55);
+      --logo-cutout: #FFFFFF;
+      --grid-line: rgba(15, 23, 42, 0.032);
+    }
+
+    /* ==========================================================================
+       2. RESET & TIPOGRAFIA BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4, .font-ui, button, nav a {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. CABEÇALHO FIXO (GLASSMORPHISM)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.72rem;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.06);
+    }
+
+    .brand-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-desktop a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-pill:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .theme-pill svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mobile-menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.25rem 1.15rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-drawer a {
+      padding: 0.72rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (ACOLHEDOR + GRID SUTIL + BENTO CARD LATERAL)
+       ========================================================================== */
+    .hero {
+      padding: 3.75rem 0 4.75rem;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      background-color: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.35rem;
+    }
+
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 0 3px var(--accent-emerald-soft);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.7vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title .accent {
+      background: linear-gradient(120deg, #D4A359 0%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-theme="light"] .hero-title .accent {
+      background: linear-gradient(120deg, #B45309 0%, #1B4D3E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 2rem;
+      line-height: 1.72;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px -10px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover {
+      background-color: #1D4ED8;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+    }
+
+    /* Bento Card Lateral do Hero */
+    .hero-bento {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bento::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--accent-forest), var(--accent-gold), var(--accent-blue));
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .hero-logo-ring {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #1B4D3E 0%, #D4A359 55%, #2563EB 100%);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--bg-base);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-inner svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .bento-identity h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-identity p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    .metric-box {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .metric-box:hover {
+      border-color: var(--border-hover);
+    }
+
+    .metric-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    /* ==========================================================================
+       5. SEÇÕES & CABEÇALHOS
+       ========================================================================== */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+      max-width: 720px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. ONDE POSSO AJUDAR (BENTO GRID — 4 CARDS)
+       ========================================================================== */
+    .bento-help {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .help-card {
+      text-align: left;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .help-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .help-card.featured {
+      background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+      border-color: rgba(212, 163, 89, 0.3);
+    }
+
+    .help-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .help-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .help-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .help-card h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .help-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .help-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       7. CURSOS, WORKSHOPS & PALESTRAS (DUPLO FILTRO)
+       ========================================================================== */
+    .diversity-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .div-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .div-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .div-item strong {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .div-item span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .filters-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-right: 0.25rem;
+    }
+
+    .filter-pill {
+      padding: 0.54rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.5);
+    }
+
+    .topic-pill {
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .topic-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .topic-pill.active {
+      background-color: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .course-card {
+      text-align: left;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.45rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .inst-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.26rem 0.62rem;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cat-mp { background-color: var(--accent-gold-soft); color: var(--accent-gold); }
+    .cat-pf { background-color: var(--accent-blue-soft); color: var(--accent-blue); }
+    .cat-pos { background-color: var(--accent-purple-soft); color: var(--accent-purple); }
+    .cat-sup { background-color: var(--accent-emerald-soft); color: var(--accent-emerald); }
+
+    .course-topic-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .course-card h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.015em;
+    }
+
+    .course-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+    }
+
+    .course-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       8. PROJETOS E FERRAMENTAS NA PRÁTICA (4 CARDS)
+       ========================================================================== */
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .solution-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .solution-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+
+    .solution-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+    }
+
+    .solution-year {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: 8px;
+      background-color: var(--bg-pill);
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .solution-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .solution-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .solution-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       9. TRAJETÓRIA (4 ABAS COMPACTAS)
+       ========================================================================== */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .compact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .compact-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .compact-item h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .compact-item p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .compact-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.62rem;
+      border-radius: 8px;
+      background-color: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       10. CONTATO & RODAPÉ
+       ========================================================================== */
+    .contact-card {
+      background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 2.75rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .contact-card h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .contact-card p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 1.85rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      margin-top: 1.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .footer-meta {
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+    }
+
+    /* ==========================================================================
+       11. MODAL ACESSÍVEL & TOAST
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 1.85rem;
+      position: relative;
+      box-shadow: var(--shadow-glow);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.22s ease;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--bg-pill);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+    }
+
+    .modal-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.28;
+      margin: 0.35rem 2.25rem 0.85rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .modal-list {
+      margin-top: 1.15rem;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .modal-tags {
+      margin-top: 1.35rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .modal-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      background-color: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    /* Selos e Blocos de Acesso Restrito (Sigilo / Área Financeira) */
+    .restricted-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      background-color: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+    }
+
+    .restricted-badge svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .course-card.is-restricted,
+    .help-card.is-restricted,
+    .solution-card.is-restricted {
+      border-color: rgba(212, 163, 89, 0.24);
+    }
+
+    .course-link.is-restricted {
+      color: var(--accent-gold);
+    }
+
+    .modal-restricted-section {
+      margin-top: 1.15rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-restricted-section h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-restricted-section p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .modal-notice-box {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      background-color: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 163, 89, 0.42);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .modal-notice-box svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .modal-notice-box p {
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .modal-cta-box {
+      margin-top: 1.15rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .modal-cta-box p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 120;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent-emerald);
+      color: var(--text-primary);
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVIDADE
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .courses-grid,
+      .solutions-grid,
+      .compact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .nav-desktop {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 4.75rem 0 5.5rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 3rem;
+      }
+
+      .bento-help {
+        grid-template-columns: repeat(12, 1fr);
+      }
+
+      .help-card.span-7 { grid-column: span 7; }
+      .help-card.span-5 { grid-column: span 5; }
+      .help-card.span-6 { grid-column: span 6; }
+
+      .diversity-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       LOGOMARCA AMAZÔNICA PL (SVG VETORIAL INLINE REUTILIZÁVEL)
+       Folha amazônica em verde-floresta (#1B4D3E) -> "P" sutil
+       Rio sinuoso em ocre dourado (#D4A359) -> "L" sutil
+       ======================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <defs>
+      <clipPath id="pl-clip">
+        <circle cx="100" cy="100" r="95" />
+      </clipPath>
+    </defs>
+    <symbol id="logo-pl" viewBox="0 0 200 200">
+      <g clip-path="url(#pl-clip)">
+        <!-- Folha amazônica à esquerda (#1B4D3E) formando sutilmente "P" -->
+        <path
+          d="M50 188 L50 116 C20 118 6 95 13 65 C20 35 49 14 82 20 C106 25 117 47 109 72 C101 94 79 107 64 115 L64 188 Z"
+          fill="#1B4D3E"
+        />
+        <path
+          d="M45 120 C48 86 58 58 77 37"
+          fill="none"
+          stroke="var(--logo-cutout)"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M14 61 C25 67 36 74 44 82 M19 38 C29 46 39 54 47 63 M110 55 C97 61 86 67 75 71 M104 78 C92 82 82 86 72 88"
+          fill="none"
+          stroke="var(--logo-cutout)"
+          stroke-width="6.5"
+          stroke-linecap="round"
+        />
+        <!-- Copa amazônica à direita (#1B4D3E) -->
+        <path
+          d="M126 12 C164 23 192 58 193 99 C194 129 180 155 158 169 L112 149 C100 143 102 128 116 116 C138 98 153 71 143 41 C139 29 133 19 126 12 Z"
+          fill="#1B4D3E"
+        />
+        <path
+          d="M190 75 C173 94 157 112 138 124 M187 112 C173 124 159 135 142 143"
+          fill="none"
+          stroke="var(--logo-cutout)"
+          stroke-width="6.5"
+          stroke-linecap="round"
+        />
+        <!-- Curva do rio em ocre dourado (#D4A359) formando sutilmente "L" -->
+        <path
+          d="M84 5 C115 13 135 41 133 74 C131 104 102 120 92 142 C85 157 98 171 121 167 C143 163 163 152 179 144 C167 175 136 195 100 195 C77 195 63 183 61 162 C59 134 86 116 102 94 C115 76 115 47 96 25 C91 18 87 11 84 5 Z"
+          fill="#D4A359"
+        />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ========================================================================
+       SEÇÃO 1 — CABEÇALHO FIXO (GLASSMORPHISM)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Prof. Paulo Lima — Início">
+        <svg class="brand-logo" aria-hidden="true"><use href="#logo-pl" /></svg>
+        <span class="brand-name">Prof. Paulo Lima</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#onde-ajudo">Onde Posso Ajudar</a>
+        <a href="#cursos">Cursos &amp; Workshops</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-pill" type="button" aria-label="Alternar entre Modo Escuro e Modo Claro">
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #F59E0B;">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #1D4ED8; display: none;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="theme-label">Claro</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav aria-label="Navegação mobile">
+        <a href="#inicio" class="mobile-link">Início</a>
+        <a href="#onde-ajudo" class="mobile-link">Onde Posso Ajudar</a>
+        <a href="#cursos" class="mobile-link">Cursos &amp; Workshops</a>
+        <a href="#projetos" class="mobile-link">Projetos</a>
+        <a href="#trajetoria" class="mobile-link">Trajetória</a>
+        <a href="#contato" class="mobile-link">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SEÇÃO 2 — HERO (ACOLHEDOR, INFORMAL E APAIXONADO POR COMPUTAÇÃO)
+         ====================================================================== -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="kicker font-ui">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              BELÉM, PA • AMAZÔNIA • UEPA &amp; MP-PA
+            </div>
+
+            <h1 class="hero-title">
+              Olá, sou o <span class="accent">Professor Paulo Lima.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Apaixonado por computação, trabalho e exploro áreas como programação, internet das coisas, análise de dados, redes complexas, inteligência artificial, interação humano-computador e usabilidade. Também já atuei como instrutor de cursos e workshops em Ministérios Públicos, Polícia Federal, pós-graduações e eventos de tecnologia.
+            </p>
+
+            <div class="btn-group">
+              <a href="#cursos" class="btn btn-primary">
+                Ver Cursos e Workshops →
+              </a>
+              <a href="#onde-ajudo" class="btn btn-secondary">
+                Como Posso Ajudar
+              </a>
+            </div>
+          </div>
+
+          <!-- Bento Card Lateral -->
+          <aside class="hero-bento reveal" aria-label="Resumo em números">
+            <div class="bento-top">
+              <div class="hero-logo-ring">
+                <div class="hero-logo-inner">
+                  <svg aria-label="Logomarca Amazônica PL"><use href="#logo-pl" /></svg>
+                </div>
+              </div>
+              <div class="bento-identity">
+                <h2>Prof. Paulo Lima</h2>
+                <p>Computação, IA, Dados &amp; Ensino na prática</p>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-val" style="color: var(--accent-gold);">+30 anos</div>
+                <div class="metric-lbl">Em sala de aula e projetos de TI</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" style="color: var(--accent-emerald);">11+ edições</div>
+                <div class="metric-lbl">Workshops de IA Generativa no MP-PA</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" style="color: var(--accent-blue);">+50 repositórios</div>
+                <div class="metric-lbl">Projetos públicos no GitHub</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" style="color: var(--text-primary);">Nacional</div>
+                <div class="metric-lbl">Atuação em MPs, PF, pós e eventos</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 3 — ONDE POSSO AJUDAR (BENTO GRID — 4 CARDS)
+         ====================================================================== -->
+    <section id="onde-ajudo" class="section section-divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Na Prática</span>
+          <h2 class="section-title">Onde Posso Ajudar</h2>
+          <p class="section-desc">
+            Sem complicação: levo a teoria direto para a prática do dia a dia de equipes, instituições e alunos.
+          </p>
+        </div>
+
+        <div id="help-grid" class="bento-help">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 4 — CURSOS, WORKSHOPS & PALESTRAS MINISTRADOS (DUPLO FILTRO)
+         ====================================================================== -->
+    <section id="cursos" class="section section-divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Sala de Aula &amp; Capacitação</span>
+          <h2 class="section-title">Cursos, Workshops &amp; Palestras Ministrados</h2>
+          <p class="section-desc">
+            Um retrato real de onde já passei ensinando e trocando experiências — de Ministérios Públicos e Polícia Federal a pós-graduações e eventos de tecnologia.
+          </p>
+        </div>
+
+        <!-- Barra visual comparativa discreta -->
+        <div class="diversity-bar reveal">
+          <div class="div-item">
+            <span class="div-dot" style="background-color: var(--accent-gold);"></span>
+            <div>
+              <strong>Ministério Público</strong>
+              <span>MP-PA, MPM, FEMPAR/MP-PR</span>
+            </div>
+          </div>
+          <div class="div-item">
+            <span class="div-dot" style="background-color: var(--accent-blue);"></span>
+            <div>
+              <strong>PF &amp; Segurança Pública</strong>
+              <span>MJSP/SENASP, PF Brasília, Rede-LAB</span>
+            </div>
+          </div>
+          <div class="div-item">
+            <span class="div-dot" style="background-color: var(--accent-purple);"></span>
+            <div>
+              <strong>Pós-Graduação &amp; Eventos</strong>
+              <span>Data Virtus, FAE, Python Norte</span>
+            </div>
+          </div>
+          <div class="div-item">
+            <span class="div-dot" style="background-color: var(--accent-emerald);"></span>
+            <div>
+              <strong>Ensino Superior</strong>
+              <span>UEPA (desde 1994), UFPA, CESUPA, IESAM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplo filtro: Instituição + Tema -->
+        <div class="filters-wrapper reveal">
+          <div id="inst-filters" class="filter-row" role="group" aria-label="Filtrar por instituição">
+            <!-- Pílulas com contagem dinâmica via JS -->
+          </div>
+          <div id="topic-filters" class="filter-row" role="group" aria-label="Filtrar por tema">
+            <span class="filter-label">Tema:</span>
+            <button type="button" class="topic-pill active" data-topic="todos">Todos os temas</button>
+            <button type="button" class="topic-pill" data-topic="ia">IA Generativa</button>
+            <button type="button" class="topic-pill" data-topic="bi">BI &amp; Dados</button>
+            <button type="button" class="topic-pill" data-topic="financeira">Investigação Financeira</button>
+            <button type="button" class="topic-pill" data-topic="dev">Dev &amp; Engenharia</button>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="courses-grid">
+          <!-- 15 cursos renderizados via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 5 — O QUE EU CONSTRUÍ NA PRÁTICA (4 CARDS)
+         ====================================================================== -->
+    <section id="projetos" class="section section-divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow" style="color: var(--accent-emerald);">Mão na Massa</span>
+          <h2 class="section-title">O Que Eu Construí na Prática</h2>
+          <p class="section-desc">
+            Soluções que saíram do papel para ajudar investigações, gestão pública e quem quer aprender tecnologia de forma descomplicada.
+          </p>
+        </div>
+
+        <div id="solutions-grid" class="solutions-grid">
+          <!-- 4 projetos renderizados via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 6 — TRAJETÓRIA (4 ABAS COMPACTAS)
+         ====================================================================== -->
+    <section id="trajetoria" class="section section-divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow" style="color: var(--accent-blue);">Caminho Percorrido</span>
+          <h2 class="section-title">Trajetória</h2>
+          <p class="section-desc">
+            Um resumo organizado em abas para você explorar experiência, formação, publicações e reconhecimentos sem poluir a leitura.
+          </p>
+        </div>
+
+        <div class="tabs-nav reveal" role="tablist" aria-label="Abas de trajetória">
+          <button type="button" role="tab" class="tab-btn" id="tab-experiencia" aria-selected="true" aria-controls="panel-experiencia">Experiência</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-formacao" aria-selected="false" aria-controls="panel-formacao">Formação</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-publicacoes" aria-selected="false" aria-controls="panel-publicacoes">Publicações</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-reconhecimentos" aria-selected="false" aria-controls="panel-reconhecimentos">Reconhecimentos</button>
+        </div>
+
+        <!-- Aba 1: Experiência -->
+        <div id="panel-experiencia" class="tab-panel active" role="tabpanel" aria-labelledby="tab-experiencia">
+          <div class="compact-grid">
+            <div class="compact-item">
+              <div>
+                <h4>Universidade do Estado do Pará (UEPA)</h4>
+                <p>Professor Adjunto IV — Docência, pesquisa, extensão e coautoria do curso de TADS</p>
+              </div>
+              <span class="compact-tag">Desde 1994</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Ministério Público do Estado do Pará (MP-PA)</h4>
+                <p>Analista de Sistemas, instrutor de IA/BI e membro do Comitê de Inovação e IA</p>
+              </div>
+              <span class="compact-tag">Desde 2005</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>ANATEL — Agência Nacional de Telecomunicações</h4>
+                <p>Atuação técnica na área de tecnologia e sistemas</p>
+              </div>
+              <span class="compact-tag">ANATEL</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>TELEPARÁ &amp; IDESP</h4>
+                <p>Experiência em sistemas, telecomunicações e dados institucionais no Pará</p>
+              </div>
+              <span class="compact-tag">Pará</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 2: Formação -->
+        <div id="panel-formacao" class="tab-panel" role="tabpanel" aria-labelledby="tab-formacao">
+          <div class="compact-grid">
+            <div class="compact-item">
+              <div>
+                <h4>Doutorado em Engenharia Elétrica (Computação Aplicada)</h4>
+                <p>Universidade Federal do Pará (UFPA)</p>
+              </div>
+              <span class="compact-tag">Doutorado</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Mestrado em Ciência da Computação</h4>
+                <p>Universidade Federal do Rio Grande do Sul (UFRGS)</p>
+              </div>
+              <span class="compact-tag">Mestrado</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Especialização em Analytics &amp; Business Intelligence</h4>
+                <p>PUC Minas</p>
+              </div>
+              <span class="compact-tag">Pós</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Especialização em Redes de Computadores</h4>
+                <p>Universidade Federal do Pará (UFPA)</p>
+              </div>
+              <span class="compact-tag">Pós</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Bacharelado em Ciência da Computação</h4>
+                <p>Universidade Federal do Pará (UFPA)</p>
+              </div>
+              <span class="compact-tag">Graduação</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Tecnólogo em Processamento de Dados</h4>
+                <p>UNESPA</p>
+              </div>
+              <span class="compact-tag">Graduação</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 3: Publicações -->
+        <div id="panel-publicacoes" class="tab-panel" role="tabpanel" aria-labelledby="tab-publicacoes">
+          <div class="compact-grid">
+            <div class="compact-item">
+              <div>
+                <h4>Homicide Dynamics in the City of Belém-Pará-Brazil</h4>
+                <p>International Journal of Development Research (IJDR)</p>
+              </div>
+              <span class="compact-tag">2020</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Em busca da Acessibilidade na Web: Uma Avaliação da Realidade Brasileira</h4>
+                <p>Revista Saber</p>
+              </div>
+              <span class="compact-tag">2009</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Adaptive Interfaces to Virtual Learning Communities</h4>
+                <p>EATIS — Euro American Conference on Telematics &amp; Information Systems</p>
+              </div>
+              <span class="compact-tag">2006</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Personalização de Interfaces para Ambientes Virtuais de Aprendizagem</h4>
+                <p>ACM CLIHC — Latin American Conference on Human-Computer Interaction</p>
+              </div>
+              <span class="compact-tag">2005</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Institutional Websites Personalization using Micro and Macro User Profiles</h4>
+                <p>Capítulo de Livro — Kluwer Academic Publishers / IFIP</p>
+              </div>
+              <span class="compact-tag">2004</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Institutional Web Sites Personalization using Macro and Micro User Profiles</h4>
+                <p>IFIP I3E — International Conference on e-Business &amp; e-Government</p>
+              </div>
+              <span class="compact-tag">2003</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 4: Reconhecimentos -->
+        <div id="panel-reconhecimentos" class="tab-panel" role="tabpanel" aria-labelledby="tab-reconhecimentos">
+          <div class="compact-grid">
+            <div class="compact-item">
+              <div>
+                <h4>Medalha Fabrício Ramos Couto</h4>
+                <p>Ministério Público do Estado do Pará (MP-PA)</p>
+              </div>
+              <span class="compact-tag">MP-PA</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Certificado de Boas Práticas</h4>
+                <p>Ouvidoria-Geral do Ministério Público do Estado do Pará</p>
+              </div>
+              <span class="compact-tag">MP-PA</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Elogio Oficial — Ferramenta Cifra</h4>
+                <p>CYBERGAECO — Ministério Público de São Paulo (MP-SP)</p>
+              </div>
+              <span class="compact-tag">MP-SP</span>
+            </div>
+            <div class="compact-item">
+              <div>
+                <h4>Elogios Oficiais — Rede-LAB, PC-MG e PC-PA</h4>
+                <p>Reconhecimento técnico pelo uso da ferramenta Cifra e contribuição no XIII Encontro Nacional da Rede-LAB</p>
+              </div>
+              <span class="compact-tag">Nacional</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 7 — CONTATO & RODAPÉ
+         ====================================================================== -->
+    <section id="contato" class="section section-divider">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-eyebrow">Contato &amp; Links</span>
+          <h2>Vamos trocar uma ideia?</h2>
+          <p>
+            Aberto para convites de workshops, cursos, palestras, projetos de pesquisa e parcerias em tecnologia. Para solicitações institucionais, validação de acesso ou ementas dos cursos e ferramentas de acesso restrito, entre em contato diretamente.
+          </p>
+
+          <div class="contact-actions">
+            <a href="http://lattes.cnpq.br/2188563656904692" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Currículo Lattes ↗
+            </a>
+            <a href="https://github.com/paulosrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              GitHub (@paulosrl) ↗
+            </a>
+            <a href="https://orcid.org/0000-0003-1503-2307" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              ORCID ↗
+            </a>
+            <a href="https://medium.com/@paulosrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Artigos no Medium ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#inicio" class="brand">
+        <svg class="brand-logo" style="width: 32px; height: 32px;" aria-hidden="true"><use href="#logo-pl" /></svg>
+        <span class="brand-name">Prof. Paulo Lima</span>
+      </a>
+      <p class="footer-meta">Computação, IA, Análise de Dados, Usabilidade e Ensino na prática.</p>
+      <p class="footer-meta">Belém, PA — Brasil</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL ACESSÍVEL
+       ======================================================================== -->
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Fechar janela">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span id="modal-kicker" class="modal-kicker"></span>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <ul id="modal-list" class="modal-list"></ul>
+      <div id="modal-restricted-body"></div>
+      <div id="modal-tags" class="modal-tags"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO (SEM DEPENDÊNCIAS EXTERNAS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* Ícones SVG reutilizáveis */
+      const LOCK_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"/></svg>';
+      const SHIELD_LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path stroke-linecap="round" d="M10 11V9a2 2 0 114 0v2"/></svg>';
+      const GITHUB_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:13px;height:13px;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>';
+
+      const AUTHORIZED_AUDIENCE_TEXT = 'Exclusivo para autoridades e técnicos formalmente legitimados e diretamente vinculados à área — Membros e servidores do Ministério Público (MPF, MPEs, MPT, MPM), Magistrados, Delegados e Policiais Judiciários (Polícia Federal e Polícias Civis), analistas da Rede-LAB / LAB-LD, COAF (UIF), Auditores da Receita Federal, Tribunais de Contas (TCU/TCEs), Controladorias (CGU/CGEs) e Advocacia Pública (AGU/PGEs).';
+
+      const DECHARACTERIZED_NOTICE_TEXT = '<strong>Dados 100% Descaracterizados:</strong> Todo o material didático destes cursos é elaborado exclusivamente com dados totalmente descaracterizados (anonimizados) e retirados do contexto original, sem qualquer exposição de casos reais ou informações sigilosas.';
+
+      /* ----------------------------------------------------------------------
+         1. DADOS: ONDE POSSO AJUDAR (4 PILARES — BENTO GRID)
+         ---------------------------------------------------------------------- */
+      const helpAreas = [
+        {
+          span: 'span-7',
+          featured: true,
+          num: '01 • IA',
+          iconBg: 'var(--accent-gold-soft)',
+          iconColor: 'var(--accent-gold)',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36l-1.42 1.42M7.05 16.95l-1.41 1.41m12.72 0l-1.42-1.41M7.05 7.05L5.64 5.64"/><circle cx="12" cy="12" r="4"/>',
+          title: 'IA Generativa & Engenharia de Prompts',
+          summary: 'Workshops práticos para equipes públicas e privadas dominarem LLMs, engenharia de prompts e assistentes virtuais com segurança e senso crítico.',
+          kicker: 'Onde Posso Ajudar • IA Generativa',
+          details: 'Treinamentos mão na massa para transformar a Inteligência Artificial em aliada real na rotina de trabalho — sem jargão desnecessário e com foco em prevenção de alucinações e boas práticas.',
+          bullets: [
+            'Workshops presenciais e online (4h a 16h) com laboratórios práticos',
+            'Engenharia de Prompts estruturada (metodologia POEMA, CoT e casos reais)',
+            'Construção de assistentes virtuais e fluxos com NotebookLM e LLMs'
+          ],
+          tags: ['Workshops Práticos', 'Engenharia de Prompts', 'Assistentes IA', 'Setor Público & Privado']
+        },
+        {
+          span: 'span-5',
+          num: '02 • Dados',
+          iconBg: 'var(--accent-blue-soft)',
+          iconColor: 'var(--accent-blue)',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/>',
+          title: 'Análise de Dados & Business Intelligence',
+          summary: 'Do dado bruto à decisão clara: cursos e consultorias em Power BI, KNIME, literacia de dados e visualização estratégica.',
+          kicker: 'Onde Posso Ajudar • BI & Dados',
+          details: 'Formação prática para quem precisa sair das planilhas soltas e construir painéis confiáveis, fluxos de tratamento (ETL) e narrativas visuais que apoiam decisões.',
+          bullets: [
+            'Modelagem de dados, Power BI (DAX e linguagem M) e Storytelling com Dados',
+            'Análise exploratória e automação visual de dados com KNIME',
+            'Aulas em pós-graduações, treinamentos in-company e mentoria de projetos'
+          ],
+          tags: ['Power BI', 'KNIME', 'Visualização de Dados', 'Pós-Graduação']
+        },
+        {
+          span: 'span-6',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          iconBg: 'var(--accent-gold-soft)',
+          iconColor: 'var(--accent-gold)',
+          icon: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"/>',
+          title: 'Inteligência Financeira & Investigação',
+          summary: 'Capacitações reservadas voltadas à aplicação de análise de dados e BI no apoio à investigação financeira e análise patrimonial.',
+          kicker: 'CONTEÚDO RESERVADO • INVESTIGAÇÃO FINANCEIRA',
+          details: 'Treinamentos de caráter reservado voltados ao uso de tecnologia e Business Intelligence como apoio analítico em investigações financeiras e enfrentamento à lavagem de dinheiro. O detalhamento programático não é divulgado publicamente.',
+          ctaNote: 'Para maiores informações sobre ementas, pré-requisitos e validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+        {
+          span: 'span-6',
+          num: '04 • Dev & IHC',
+          iconBg: 'var(--accent-emerald-soft)',
+          iconColor: 'var(--accent-emerald)',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3M14 5l-4 14"/>',
+          title: 'Dev com IA, IoT, IHC & Usabilidade',
+          summary: 'Engenharia de software assistida por IA (SDD e OpenSpec), projetos práticos de IoT/automação e interfaces centradas no usuário.',
+          kicker: 'Onde Posso Ajudar • Engenharia & IHC',
+          details: 'Experiência unindo pesquisa em Interação Humano-Computador, desenvolvimento moderno assistido por IA e experimentação prática em hardware embarcado e IoT.',
+          bullets: [
+            'Desenvolvimento assistido por IA com processo (PRD, DDD, SDD e OpenSpec)',
+            'Avaliação de usabilidade, acessibilidade e design centrado no usuário (IHC)',
+            'Palestras e oficinas de programação, Python e automação / IoT'
+          ],
+          tags: ['SDD & OpenSpec', 'IHC & Usabilidade', 'Python & IoT', 'Palestras']
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. DADOS: 14 CURSOS, WORKSHOPS & PALESTRAS MINISTRADOS
+         ---------------------------------------------------------------------- */
+      const courses = [
+        // --- MINISTÉRIO PÚBLICO (4) ---
+        {
+          category: 'mp',
+          topic: 'ia',
+          inst: 'MP-PA • CEAF',
+          topicLabel: 'IA Generativa',
+          title: 'Workshops de IA Generativa Aplicada ao MP-PA',
+          summary: '11+ edições (7h30 cada) em Belém, Marabá, Redenção, Parauapebas e Capanema — CEAF/MP-PA.',
+          kicker: 'Ministério Público • CEAF / Escritório de IA',
+          details: 'Série de oficinas práticas voltadas a membros e servidores do MP-PA, cobrindo o uso responsável de IA Generativa, Engenharia de Prompts e construção de assistentes virtuais.',
+          bullets: [
+            'Mais de 11 edições presenciais e online (7h30 por edição)',
+            'Polos atendidos: Belém, Marabá, Redenção, Parauapebas e Capanema',
+            'Laboratórios práticos com situações reais do dia a dia ministerial'
+          ],
+          tags: ['CEAF / MP-PA', 'IA Generativa', 'Engenharia de Prompts', 'Assistentes']
+        },
+        {
+          category: 'mp',
+          topic: 'ia',
+          inst: 'MPM',
+          topicLabel: 'IA Generativa',
+          title: 'Workshop de IA Generativa — Ministério Público Militar (MPM)',
+          summary: 'Capacitação prática em Inteligência Artificial Generativa para equipes do MPM.',
+          kicker: 'Ministério Público Militar • Workshop',
+          details: 'Treinamento hands-on para apresentar técnicas de Engenharia de Prompts e aplicações práticas de IA na rotina do Ministério Público Militar.',
+          bullets: [
+            'Exercícios guiados com foco em produtividade e qualidade',
+            'Boas práticas de uso institucional de IA Generativa'
+          ],
+          tags: ['MPM', 'IA Generativa', 'Workshop']
+        },
+        {
+          category: 'mp',
+          topic: 'financeira',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          inst: 'FEMPAR • MP-PR',
+          topicLabel: 'Investigação Financeira',
+          title: 'Pós-Graduação MPPR / FEMPAR — Ferramentas Tecnológicas para Análise de Dados Financeiros',
+          summary: 'Disciplina reservada em pós-graduação voltada ao uso de tecnologia na análise de dados financeiros.',
+          kicker: 'FEMPAR / MP-PR • CONTEÚDO RESERVADO',
+          details: 'Módulo voltado ao apoio tecnológico em análises financeiras no contexto ministerial. O detalhamento metodológico é restrito a públicos formalmente legitimados.',
+          ctaNote: 'Para maiores informações, ementas ou validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+        {
+          category: 'mp',
+          topic: 'financeira',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          inst: 'MP-PA • LAB-LD',
+          topicLabel: 'Investigação Financeira',
+          title: 'Cursos de Análise Bancária e Análise de RIF no MP-PA (LAB-LD)',
+          summary: 'Capacitações reservadas sobre apoio analítico a dados financeiros, bancários e relatórios de inteligência financeira.',
+          kicker: 'MP-PA / LAB-LD • CONTEÚDO RESERVADO',
+          details: 'Treinamentos de caráter reservado voltados ao apoio analítico em investigações financeiras e interpretação de RIFs. Por natureza institucional, o detalhamento programático e metodológico não é divulgado publicamente.',
+          ctaNote: 'Para maiores informações, ementas ou validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+
+        // --- PF & SEGURANÇA PÚBLICA (3) ---
+        {
+          category: 'pf',
+          topic: 'financeira',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          inst: 'Polícia Federal • Brasília',
+          topicLabel: 'Investigação Financeira',
+          title: 'Curso PF-BSB — Análise de Dados & BI',
+          summary: 'Capacitação reservada ministrada na Polícia Federal (Brasília) sobre análise de dados e BI em investigações.',
+          kicker: 'Polícia Federal — Brasília • CONTEÚDO RESERVADO',
+          details: 'Treinamento institucional de acesso restrito focado no uso de análise de dados e BI como apoio a investigações patrimoniais. Ementas e procedimentos não são públicos.',
+          ctaNote: 'Para maiores informações, ementas ou validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+        {
+          category: 'pf',
+          topic: 'financeira',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          inst: 'MJSP • SENASP',
+          topicLabel: 'Investigação Financeira',
+          title: 'CIFAP — Investigação Financeira e Análise Patrimonial',
+          summary: 'Capacitação nacional reservada (Brasília, DF) sobre tecnologia aplicada à investigação financeira e patrimonial.',
+          kicker: 'MJSP / SENASP • CONTEÚDO RESERVADO',
+          details: 'Docência em programa nacional de acesso restrito voltado ao apoio analítico em investigações financeiras e patrimoniais. O detalhamento programático não é divulgado publicamente.',
+          ctaNote: 'Para maiores informações, ementas ou validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+        {
+          category: 'pf',
+          topic: 'financeira',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          inst: 'Rede-LAB • MJSP',
+          topicLabel: 'Investigação Financeira',
+          title: 'Palestras e Oficinas na Rede-LAB Nacional',
+          summary: 'Encontros técnicos reservados de intercâmbio em tecnologia aplicada à investigação financeira.',
+          kicker: 'Rede-LAB / MJSP • CONTEÚDO RESERVADO',
+          details: 'Participação em encontros e oficinas fechadas da Rede Nacional de Laboratórios de Tecnologia contra Lavagem de Dinheiro. Conteúdo restrito a integrantes legitimados.',
+          ctaNote: 'Para maiores informações ou validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+
+        // --- PÓS-GRADUAÇÃO & EVENTOS (5) ---
+        {
+          category: 'pos',
+          topic: 'dev',
+          inst: 'Data Virtus • 2026',
+          topicLabel: 'Dev & Engenharia',
+          title: 'Desenvolvimento Assistido por IA com SDD e OpenSpec',
+          summary: 'Engenharia de software guiada por especificações e agentes de IA (Data Virtus 2026).',
+          kicker: 'Data Virtus • 2026',
+          details: 'Curso prático mostrando como combinar Specification-Driven Development (SDD), OpenSpec e agentes de IA para construir software com mais clareza e controle.',
+          bullets: [
+            'Fluxo prático de SDD e especificação com OpenSpec',
+            'Boas práticas de revisão e colaboração com agentes de código'
+          ],
+          tags: ['Data Virtus', 'SDD', 'OpenSpec', 'Engenharia Assistida por IA']
+        },
+        {
+          category: 'pos',
+          topic: 'bi',
+          inst: 'Data Virtus',
+          topicLabel: 'BI & Dados',
+          title: 'Pós-Graduação em Análise de Dados, Power BI e KNIME',
+          summary: 'Disciplinas práticas em múltiplas turmas de pós-graduação na Data Virtus.',
+          kicker: 'Data Virtus • Pós-Graduação',
+          details: 'Docência em módulos essenciais da formação em dados, conduzindo os alunos desde a literacia de dados e planilhas até dashboards em Power BI e fluxos no KNIME.',
+          bullets: [
+            'Introdução à Análise de Dados, Literacia de Dados e Planilhas',
+            'Dashboards em Power BI e análise exploratória visual com KNIME'
+          ],
+          tags: ['Data Virtus', 'Power BI', 'KNIME', 'Análise de Dados']
+        },
+        {
+          category: 'pos',
+          topic: 'financeira',
+          restricted: true,
+          restrictedLabel: 'Acesso Restrito',
+          inst: 'Data Virtus',
+          topicLabel: 'Investigação Financeira',
+          title: 'Análise de Dados Financeiros e Estudos de Caso Forenses',
+          summary: 'Módulo reservado sobre apoio analítico a dados financeiros e estudos de caso forenses.',
+          kicker: 'Data Virtus • CONTEÚDO RESERVADO',
+          details: 'Módulo de caráter reservado voltado à aplicação de análise de dados em contextos forenses e financeiros. Detalhes programáticos e metodológicos não são divulgados publicamente.',
+          ctaNote: 'Para maiores informações, ementas ou validação institucional, contate diretamente o Prof. Paulo Lima.'
+        },
+        {
+          category: 'pos',
+          topic: 'bi',
+          inst: 'FAE Centro Universitário',
+          topicLabel: 'BI & Dados',
+          title: 'Análise de Dados com Power BI & Inteligência de Dados',
+          summary: 'Docência em pós-graduação conectando modelagem de dados e visualização à tomada de decisão.',
+          kicker: 'FAE Centro Universitário • Pós-Graduação',
+          details: 'Atuação docente em pós-graduação e formação executiva, conectando modelagem de dados e visualização à rotina de negócios e auditoria.',
+          bullets: [
+            'Análise de Dados com Power BI na Pós-Graduação',
+            'Inteligência de Dados voltada à tomada de decisão e auditoria'
+          ],
+          tags: ['FAE', 'Power BI', 'Inteligência de Dados']
+        },
+        {
+          category: 'pos',
+          topic: 'dev',
+          inst: 'Python Norte • 2026',
+          topicLabel: 'Dev & Engenharia',
+          title: 'Vibe Coding — Python Norte 2026',
+          summary: 'Palestra e oficina prática sobre criação de software assistida por Inteligência Artificial.',
+          kicker: 'Evento de Tecnologia • Python Norte 2026',
+          details: 'Sessão interativa explorando o conceito de Vibe Coding, prototipagem rápida com LLMs e o papel do pensamento crítico de engenharia nesse novo fluxo.',
+          bullets: [
+            'Construção prática ao vivo assistida por IA',
+            'Discussão aberta sobre qualidade, limites e boas práticas'
+          ],
+          tags: ['Python Norte 2026', 'Vibe Coding', 'Engenharia de Software']
+        },
+
+        // --- ENSINO SUPERIOR (2) ---
+        {
+          category: 'sup',
+          topic: 'dev',
+          inst: 'UEPA • desde 1994',
+          topicLabel: 'Dev & Engenharia',
+          title: 'Docência de Graduação — Engenharia de Produção, Design, ADS e Engenharia Florestal',
+          summary: 'Mais de 30 anos na UEPA lecionando IA Computacional, Automação Industrial, IoT, Programação e coautoria do curso de ADS/TADS.',
+          kicker: 'Ensino Superior • UEPA (desde 1994)',
+          details: 'Atuação contínua na Universidade do Estado do Pará formando gerações de profissionais em múltiplos cursos de graduação e projetos de pesquisa e extensão.',
+          bullets: [
+            'Disciplinas: IA Computacional, Automação Industrial, IoT, POO, Mobile e Banco de Dados',
+            'Participação na criação e consolidação do curso de Análise e Desenvolvimento de Sistemas (TADS)'
+          ],
+          tags: ['UEPA', 'ADS / TADS', 'Engenharia', 'IoT & IA']
+        },
+        {
+          category: 'sup',
+          topic: 'dev',
+          inst: 'UFPA • CESUPA • IESAM',
+          topicLabel: 'Dev & Engenharia',
+          title: 'Pós-Graduação e Graduação — IHC, Banco de Dados e Programação',
+          summary: 'Docência em Especialização na UFPA (IHC) e em cursos de graduação no CESUPA e IESAM.',
+          kicker: 'Ensino Superior • UFPA, CESUPA & IESAM',
+          details: 'Experiência complementar em instituições públicas e privadas de ensino superior no Pará, com foco em Interação Humano-Computador, Banco de Dados e Programação.',
+          bullets: [
+            'UFPA: 8 anos na Especialização em Análise de Sistemas (Interação Humano-Computador)',
+            'CESUPA e IESAM: docência em Banco de Dados, Programação e Engenharia de Software'
+          ],
+          tags: ['UFPA', 'CESUPA', 'IESAM', 'IHC & Banco de Dados']
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. DADOS: O QUE EU CONSTRUÍ NA PRÁTICA (4 CARDS)
+         ---------------------------------------------------------------------- */
+      const solutions = [
+        {
+          title: 'Cifra — Analisador Inteligente de Contas Bancárias',
+          year: 'Desde 2018',
+          restricted: true,
+          restrictedLabel: 'Uso Institucional Restrito',
+          accent: 'var(--accent-gold)',
+          summary: 'Solução institucional de apoio analítico para investigação financeira, reconhecida por órgãos de controle e persecução.',
+          kicker: 'USO INSTITUCIONAL RESTRITO • INTELIGÊNCIA FINANCEIRA',
+          details: 'Ferramenta de uso restrito voltada ao apoio analítico em investigações financeiras. Por natureza institucional, detalhes operacionais e técnicos não são divulgados publicamente.',
+          ctaNote: 'Órgãos e técnicos formalmente legitimados interessados em conhecer a solução devem contatar diretamente o Prof. Paulo Lima.'
+        },
+        {
+          title: 'VisualRIF — Inteligência sobre Relatórios Financeiros',
+          year: 'Desde 2022',
+          restricted: true,
+          restrictedLabel: 'Uso Institucional Restrito',
+          accent: 'var(--accent-gold)',
+          summary: 'Solução institucional de apoio visual para análise de relatórios de inteligência financeira em ambiente reservado.',
+          kicker: 'USO INSTITUCIONAL RESTRITO • INTELIGÊNCIA FINANCEIRA',
+          details: 'Ferramenta de uso institucional restrito voltada ao apoio analítico em relatórios de inteligência financeira. Detalhes técnicos e operacionais são compartilhados apenas mediante validação institucional.',
+          ctaNote: 'Órgãos e técnicos formalmente legitimados interessados em conhecer a solução devem contatar diretamente o Prof. Paulo Lima.'
+        },
+        {
+          title: 'SIAC-BI — Inteligência para Segurança Pública',
+          year: 'Segurança Pública • UEPA/SEGUP',
+          restricted: false,
+          accent: 'var(--accent-emerald)',
+          summary: 'Plataforma de visualização de dados de boletins de ocorrência para apoio à gestão em Segurança Pública no Pará.',
+          kicker: 'Segurança Pública • Projeto de Extensão UEPA/SEGUP',
+          details: 'Painel estratégico desenvolvido em parceria de extensão para transformar boletins de ocorrência em indicadores claros para a gestão da segurança pública no Pará.',
+          bullets: [
+            'Visualização geográfica e temporal de indicadores criminais',
+            'Parceria entre universidade e gestão pública (UEPA / SEGUP-PA)'
+          ],
+          tags: ['SEGUP-PA', 'Extensão UEPA', 'Visualização de Dados']
+        },
+        {
+          title: 'Projetos no GitHub — IoT, Automação & Código',
+          year: 'GitHub • Open Source',
+          isGithub: true,
+          restricted: false,
+          accent: 'var(--accent-blue)',
+          summary: 'Mais de 50 repositórios públicos reunindo experimentos práticos em IoT, Python, hardware embarcado, visualização de dados e sistemas agênticos — como o cubo-monitor (ESP8266) e o controlador Linux em TV Box ARM64.',
+          kicker: 'GitHub • Open Source (@paulosrl)',
+          details: 'Um laboratório aberto com mais de 50 repositórios públicos explorando hardware embarcado, automação residencial, Python, ciência de dados e arquiteturas modernas.',
+          bullets: [
+            '<strong>cubo-monitor (Assistente Bento):</strong> Relógio de mesa ESP8266 transformado em assistente pessoal 24h com Python, Pillow, Wi-Fi, clima (Open-Meteo), Google Agenda e Gmail IMAP — <a href="https://github.com/paulosrl/cubo-monitor" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold);text-decoration:underline;">github.com/paulosrl/cubo-monitor ↗</a>',
+            '<strong>Controlador Linux em TV Box ARM64:</strong> Hardware de 4W reaproveitado com Debian 13, integração com Alexa, AWS Lambda + SQS + HMAC-SHA256, Telegram, Wake-on-LAN, Tailscale e painel Matrix',
+            '<strong>Datascience &amp; Análise de Redes:</strong> Portfólio de projetos em Ciência de Dados, visualização de redes no Gephi e engenharia assistida por IA — <a href="https://github.com/paulosrl" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold);text-decoration:underline;">github.com/paulosrl ↗</a>',
+            '<strong>Artigos técnicos no Medium:</strong> Textos detalhando a arquitetura e os bastidores dos projetos — <a href="https://medium.com/@paulosrl" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold);text-decoration:underline;">medium.com/@paulosrl ↗</a>'
+          ],
+          tags: ['IoT & ESP8266', 'Linux ARM64', 'Python', 'Open Source'],
+          ctaLink: 'https://github.com/paulosrl',
+          ctaLabel: 'Explorar GitHub (@paulosrl) ↗',
+          cardBtnLabel: 'Ver repositórios <span aria-hidden="true">→</span>'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. RENDERIZAÇÃO: ONDE POSSO AJUDAR
+         ---------------------------------------------------------------------- */
+      const helpGrid = document.getElementById('help-grid');
+      helpAreas.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `help-card ${item.span} ${item.featured ? 'featured' : ''} ${item.restricted ? 'is-restricted' : ''} reveal`;
+        const rightBadge = item.restricted
+          ? `<span class="restricted-badge">${LOCK_ICON_SVG} ${item.restrictedLabel}</span>`
+          : `<span class="help-num">${item.num}</span>`;
+        const footerText = item.restricted
+          ? 'Ver público-alvo e condições de acesso'
+          : 'Ver formatos e detalhes';
+        btn.innerHTML = `
+          <div>
+            <div class="help-top">
+              <div class="help-icon" style="background-color: ${item.iconBg}; color: ${item.iconColor};">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">${item.icon}</svg>
+              </div>
+              ${rightBadge}
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div class="help-footer">
+            <span>${footerText}</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => openModal(item));
+        helpGrid.appendChild(btn);
+      });
+
+      /* ----------------------------------------------------------------------
+         5. RENDERIZAÇÃO & DUPLO FILTRO: CURSOS MINISTRADOS
+         ---------------------------------------------------------------------- */
+      const instCategories = [
+        { key: 'todos', label: 'Todos' },
+        { key: 'mp', label: 'Ministério Público' },
+        { key: 'pf', label: 'PF & Segurança Pública' },
+        { key: 'pos', label: 'Pós-Graduação & Eventos' },
+        { key: 'sup', label: 'Ensino Superior' }
+      ];
+
+      let activeCategory = 'todos';
+      let activeTopic = 'todos';
+
+      const instFiltersEl = document.getElementById('inst-filters');
+      const coursesGrid = document.getElementById('courses-grid');
+
+      function renderInstPills() {
+        instFiltersEl.innerHTML = '';
+        instCategories.forEach((cat) => {
+          const count = courses.filter((c) => {
+            const matchCat = cat.key === 'todos' || c.category === cat.key;
+            const matchTopic = activeTopic === 'todos' || c.topic === activeTopic;
+            return matchCat && matchTopic;
+          }).length;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `filter-pill ${activeCategory === cat.key ? 'active' : ''}`;
+          btn.textContent = `${cat.label} (${count})`;
+          btn.addEventListener('click', () => {
+            activeCategory = cat.key;
+            renderInstPills();
+            renderCourses();
+          });
+          instFiltersEl.appendChild(btn);
+        });
+      }
+
+      function renderCourses() {
+        coursesGrid.innerHTML = '';
+        const filtered = courses.filter((c) => {
+          const matchCat = activeCategory === 'todos' || c.category === activeCategory;
+          const matchTopic = activeTopic === 'todos' || c.topic === activeTopic;
+          return matchCat && matchTopic;
+        });
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Nenhum curso encontrado para esta combinação. Experimente clicar em "Todos".';
+          coursesGrid.appendChild(empty);
+          return;
+        }
+
+        const catClassMap = { mp: 'cat-mp', pf: 'cat-pf', pos: 'cat-pos', sup: 'cat-sup' };
+
+        filtered.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `course-card ${item.restricted ? 'is-restricted' : ''}`;
+          const rightMeta = item.restricted
+            ? `<span class="restricted-badge">${LOCK_ICON_SVG} ${item.restrictedLabel || 'Acesso Restrito'}</span>`
+            : `<span class="course-topic-tag">${item.topicLabel}</span>`;
+          const footerLink = item.restricted
+            ? `<span class="course-link is-restricted">${LOCK_ICON_SVG} Clique para ver público-alvo e condições de acesso</span>`
+            : `<span class="course-link">Ver detalhes <span aria-hidden="true">→</span></span>`;
+          btn.innerHTML = `
+            <div>
+              <div class="course-meta">
+                <span class="inst-badge ${catClassMap[item.category]}">${item.inst}</span>
+                ${rightMeta}
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.summary}</p>
+            </div>
+            ${footerLink}
+          `;
+          btn.addEventListener('click', () => openModal(item));
+          coursesGrid.appendChild(btn);
+        });
+      }
+
+      const topicPills = document.querySelectorAll('.topic-pill');
+      topicPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          topicPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeTopic = pill.getAttribute('data-topic');
+          renderInstPills();
+          renderCourses();
+        });
+      });
+
+      renderInstPills();
+      renderCourses();
+
+      /* ----------------------------------------------------------------------
+         6. RENDERIZAÇÃO: O QUE EU CONSTRUÍ NA PRÁTICA
+         ---------------------------------------------------------------------- */
+      const solutionsGrid = document.getElementById('solutions-grid');
+      solutions.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = `solution-card ${item.restricted ? 'is-restricted' : ''} reveal`;
+        let topMeta = `<span class="solution-year">${item.year}</span>`;
+        if (item.restricted) {
+          topMeta = `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.85rem;">
+               <span class="solution-year" style="margin-bottom:0;">${item.year}</span>
+               <span class="restricted-badge">${LOCK_ICON_SVG} ${item.restrictedLabel}</span>
+             </div>`;
+        } else if (item.isGithub) {
+          topMeta = `<span class="solution-year" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--accent-blue);background-color:var(--accent-blue-soft);">${GITHUB_ICON_SVG} ${item.year}</span>`;
+        }
+        const btnLabel = item.restricted
+          ? `${LOCK_ICON_SVG} Ver condições de acesso`
+          : (item.cardBtnLabel || `Ver detalhes <span aria-hidden="true">→</span>`);
+        card.innerHTML = `
+          <div class="solution-bar" style="background-color: ${item.accent};"></div>
+          <div>
+            ${topMeta}
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div>
+            <button type="button" class="solution-btn">${btnLabel}</button>
+          </div>
+        `;
+        card.querySelector('.solution-btn').addEventListener('click', () => openModal(item));
+        solutionsGrid.appendChild(card);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. MODAL ACESSÍVEL (ABERTO + RESTRITO | ESC + CLIQUE FORA)
+         ---------------------------------------------------------------------- */
+      const modal = document.getElementById('detail-modal');
+      const modalKicker = document.getElementById('modal-kicker');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalList = document.getElementById('modal-list');
+      const modalRestrictedBody = document.getElementById('modal-restricted-body');
+      const modalTags = document.getElementById('modal-tags');
+      const modalClose = document.getElementById('modal-close');
+
+      function openModal(item) {
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.details;
+
+        if (item.restricted) {
+          modalKicker.innerHTML = `<span class="restricted-badge">${LOCK_ICON_SVG} ${item.kicker}</span>`;
+          modalList.innerHTML = '';
+          modalList.style.display = 'none';
+          modalTags.innerHTML = '';
+          modalTags.style.display = 'none';
+
+          modalRestrictedBody.innerHTML = `
+            <div class="modal-restricted-section">
+              <h4>Público-Alvo Autorizado</h4>
+              <p>${AUTHORIZED_AUDIENCE_TEXT}</p>
+            </div>
+            <div class="modal-notice-box">
+              ${SHIELD_LOCK_SVG}
+              <p>${DECHARACTERIZED_NOTICE_TEXT}</p>
+            </div>
+            <div class="modal-cta-box">
+              <p>${item.ctaNote || 'Para maiores informações, ementas ou validação institucional, contate diretamente o Prof. Paulo Lima.'}</p>
+              <div>
+                <button type="button" id="modal-contact-cta" class="btn btn-primary" style="width:100%;">
+                  Falar com o Prof. Paulo Lima →
+                </button>
+              </div>
+            </div>
+          `;
+
+          const ctaBtn = document.getElementById('modal-contact-cta');
+          if (ctaBtn) {
+            ctaBtn.addEventListener('click', () => {
+              closeModal();
+              const contactEl = document.getElementById('contato');
+              if (contactEl) {
+                contactEl.scrollIntoView({ behavior: 'smooth' });
+              }
+            });
+          }
+        } else {
+          modalKicker.textContent = item.kicker;
+          modalList.style.display = '';
+          modalTags.style.display = '';
+          modalList.innerHTML = (item.bullets || []).map((b) => `<li>${b}</li>`).join('');
+          modalTags.innerHTML = (item.tags || []).map((t) => `<span class="modal-tag">${t}</span>`).join('');
+          modalRestrictedBody.innerHTML = item.ctaLink
+            ? `<div class="modal-cta-box">
+                 <a href="${item.ctaLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+                   ${item.ctaLabel || 'Acessar ↗'}
+                 </a>
+               </div>`
+            : '';
+        }
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. ABAS DE TRAJETÓRIA
+         ---------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((b) => b.setAttribute('aria-selected', 'false'));
+          tabPanels.forEach((p) => p.classList.remove('active'));
+          btn.setAttribute('aria-selected', 'true');
+          const target = document.getElementById(btn.getAttribute('aria-controls'));
+          if (target) target.classList.add('active');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. ALTERNÂNCIA DE TEMA (ESCURO / CLARO) COM PERSISTÊNCIA
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        try {
+          localStorage.setItem('paulo-lima-theme', theme);
+        } catch (err) {
+          // Ignora restrições de storage em iframes
+        }
+        if (theme === 'light') {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+          themeLabel.textContent = 'Escuro';
+        } else {
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+          themeLabel.textContent = 'Claro';
+        }
+      }
+
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('paulo-lima-theme') || 'dark';
+      } catch (err) {
+        savedTheme = 'dark';
+      }
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      /* ----------------------------------------------------------------------
+         10. MENU MOBILE
+         ---------------------------------------------------------------------- */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      mobileBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         11. ANIMAÇÕES SUAVES DE ENTRADA (INTERSECTION OBSERVER)
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
